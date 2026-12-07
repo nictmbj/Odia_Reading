@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Odia Boy Student Voice Reader &amp; Video Maker</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/mammoth@1.8.0/mammoth.browser.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">ଅ</div>
+      <span>Odia Boy Student Voice Reader</span>
+    </div>
+    <span class="pill-badge">6 Boy Voices · 300–400 Words · 3+ Min Video</span>
+  </header>
+
+  <main class="layout">
+    <aside class="panel">
+      <div class="group">
+        <label>1. Upload Odia Document (.docx / .txt)</label>
+        <div id="dropZone" class="drop-zone">
+          <input type="file" id="fileInput" accept=".docx,.txt" hidden />
+          <p>Drop Odia <strong>.docx</strong> or <strong>.txt</strong> here, or <u>browse</u></p>
+          <p id="fileName" class="file-name"></p>
+        </div>
+        <button type="button" id="loadSampleBtn" class="btn-link">Load 320-Word Odia Sample</button>
+      </div>
+
+      <div class="group">
+        <label for="voiceSelect">2. Select Boy Student Voice (6 Voices)</label>
+        <select id="voiceSelect">
+          <option value="0">1. Aarav — Calm School Boy (Pitch 1.05, Rate 0.85)</option>
+          <option value="1">2. Rohan — Energetic Teen Boy (Pitch 1.12, Rate 0.92)</option>
+          <option value="2">3. Subham — Clear Narrator Boy (Pitch 0.98, Rate 0.82)</option>
+          <option value="3">4. Deepak — Deep Youth Boy (Pitch 0.88, Rate 0.84)</option>
+          <option value="4">5. Kiran — Soft-Spoken Boy (Pitch 1.15, Rate 0.80)</option>
+          <option value="5">6. Bikash — Steady Study Boy (Pitch 0.94, Rate 0.88)</option>
+        </select>
+        <p id="sysVoiceInfo" class="hint"></p>
+      </div>
+
+      <div class="group">
+        <label for="odiaText">3. Odia Text (300–400 words recommended for 3+ min)</label>
+        <textarea id="odiaText" rows="8" placeholder="ଏଠାରେ ଓଡ଼ିଆ ପାଠ୍ୟ ଲେଖନ୍ତୁ କିମ୍ବା .docx ଅପଲୋଡ୍ କରନ୍ତୁ..."></textarea>
+        <div class="stats-row">
+          <span id="wordCount">0 words</span>
+          <span id="estDuration">Est. 0:00</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="playBtn" class="btn primary">▶ Read Aloud</button>
+        <button type="button" id="stopBtn" class="btn secondary" disabled>■ Stop</button>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="recordBtn" class="btn dark">● Record &amp; Download Video (.webm)</button>
+      </div>
+      <p class="hint">Tip: Keep 300–400 Odia words at ~0.85x speed for a 3+ minute reading video.</p>
+    </aside>
+
+    <section class="preview-panel">
+      <div class="preview-header">
+        <span>Video Canvas Preview (1280 × 720)</span>
+        <span id="recStatus" class="rec-status">Ready</span>
+      </div>
+      <canvas id="videoCanvas" width="1280" height="720"></canvas>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
